@@ -623,14 +623,10 @@ a:hover {
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-}
-
-/* Only apply hover effects to publication cards with video overlays */
-.publication-card[onmouseover] {
   transition: all var(--transition-normal);
 }
 
-.publication-card[onmouseover]:hover {
+.publication-card:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
 }
@@ -1377,8 +1373,8 @@ img[src*="ioaaleader.png"] {
     opacity: 1;
   }
   
-  /* Remove hover transforms on touch devices for cards with video overlays */
-  .publication-card[onmouseover]:hover,
+  /* Remove hover transforms on touch devices */
+  .publication-card:hover,
   .experience-card[onmouseover]:hover {
     transform: none;
   }
