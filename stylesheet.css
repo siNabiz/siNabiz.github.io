@@ -769,6 +769,10 @@ a:hover {
   letter-spacing: 0.5px;
 }
 
+.venue--preprint {
+  background: #38bdf8;
+}
+
 .award {
   display: inline-block;
   padding: var(--spacing-xs) var(--spacing-sm);
