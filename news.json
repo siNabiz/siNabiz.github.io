@@ -1,5 +1,44 @@
 [
   {
+    "date": "2027-06",
+    "type": "invitation",
+    "event": "ICERM workshop on structure-preserving scientific machine learning",
+    "location": "Providence, RI, USA",
+    "remote": false,
+    "links": {
+      "detail": "https://icerm.brown.edu/program/topical_workshop/tw-27-sps"
+    }
+  },
+  {
+    "date": "2026-10",
+    "type": "talk",
+    "event": "NYU Courant Institute of Mathematical Sciences",
+    "paper": "vakonomic",
+    "location": "New York, NY, USA",
+    "remote": false,
+    "links": {}
+  },
+  {
+    "date": "2026-05",
+    "type": "talk",
+    "event": "Columbia University",
+    "paper": "coflip",
+    "location": "New York, NY, USA",
+    "remote": false,
+    "links": {}
+  },
+  {
+    "date": "2026-09",
+    "type": "publication",
+    "event": "NeurIPS 2026",
+    "paper": "orthonormalbases",
+    "location": null,
+    "remote": false,
+    "links": {
+      "detail": "https://arxiv.org/abs/2605.19959"
+    }
+  },
+  {
     "date": "2026-06",
     "type": "award",
     "event": "Best Paper Honorable Mention",

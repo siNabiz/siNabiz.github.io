@@ -36,6 +36,38 @@
       <div class="hero-content">
         <div class="hero-main">
           <div class="profile-info">
+          <aside class="hero-aside">
+            <div class="profile-image">
+              <img src="images/sina25.jpeg" alt="Mohammad Sina Nabizadeh" class="avatar">
+            </div>
+
+            <div class="profile-contact">
+              <p class="profile-email">
+                <a href="mailto:sinabiz@mit.edu">sinabiz-at-mit-dot-edu</a>
+              </p>
+              <div class="social-links social-links--icons">
+                <a href="https://www.linkedin.com/in/mohammad-sina-nabizadeh/" class="social-link" aria-label="LinkedIn">
+                  <i class="fab fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/siNabiz" class="social-link" aria-label="GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                </a>
+                <a href="https://scholar.google.com/citations?user=ylI1yLIAAAAJ&hl=en&oi=sra" class="social-link" aria-label="Google Scholar">
+                  <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                </a>
+                <a href="https://twitter.com/sinabiz_" class="social-link" aria-label="Twitter">
+                  <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+                <a href="https://orcid.org/0000-0002-2182-5197" class="social-link" aria-label="ORCID">
+                  <i class="fab fa-orcid" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.mobygames.com/person/1168181/mohammad-nabizadeh/" class="social-link" aria-label="MobyGames">
+                  <i class="fas fa-gamepad" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </aside>
+
           <h1 class="name">Mohammad Sina Nabizadeh</h1>
           <p class="tagline">PostDoc, Geometric Data Processing Group · MIT CSAIL</p>
           
@@ -51,42 +83,8 @@
         </div>
         </div>
 
-        <aside class="hero-aside">
-          <div class="profile-image">
-            <img src="images/sina25.jpeg" alt="Mohammad Sina Nabizadeh" class="avatar">
-          </div>
-
-          <div class="profile-contact">
-            <p class="profile-email">
-              <a href="mailto:sinabiz@mit.edu">sinabiz-at-mit-dot-edu</a>
-            </p>
-            <div class="social-links social-links--icons">
-              <a href="https://www.linkedin.com/in/mohammad-sina-nabizadeh/" class="social-link" aria-label="LinkedIn">
-                <i class="fab fa-linkedin" aria-hidden="true"></i>
-              </a>
-              <a href="https://github.com/siNabiz" class="social-link" aria-label="GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-              </a>
-              <a href="https://scholar.google.com/citations?user=ylI1yLIAAAAJ&hl=en&oi=sra" class="social-link" aria-label="Google Scholar">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-              </a>
-              <a href="https://twitter.com/sinabiz_" class="social-link" aria-label="Twitter">
-                <i class="fab fa-twitter" aria-hidden="true"></i>
-              </a>
-              <a href="https://orcid.org/0000-0002-2182-5197" class="social-link" aria-label="ORCID">
-                <i class="fab fa-orcid" aria-hidden="true"></i>
-              </a>
-              <a href="https://www.mobygames.com/person/1168181/mohammad-nabizadeh/" class="social-link" aria-label="MobyGames">
-                <i class="fas fa-gamepad" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-        </aside>
 
         <div class="news-sidebar" id="news">
-          <p class="job-market-note">
-            <strong>Job Market</strong> — I’m on the 2026–2027 academic job market.
-          </p>
           <h3 class="news-sidebar-heading">News</h3>
           <ul id="news-sidebar-list" class="news-sidebar-list" aria-live="polite"></ul>
           <button id="news-sidebar-toggle" class="news-sidebar-toggle" type="button" aria-expanded="false" hidden>
@@ -101,7 +99,13 @@
       <div class="section-header">
         <h2>Research</h2>
         <p class="section-description">
-          I am a computational scientist who builds discrete models of continuous physical and geometric phenomena. My work began in fluid simulation and has since extended to geometry processing and the simulation of other physical systems such as plasma and elasticity, developing both traditional and learning-based methods along the way. I tend to approach these problems by abstracting away their specifics to find the structure underneath that is often shared across otherwise distinct phenomena. This perspective is grounded in discrete differential geometry, structure-preserving simulation, and computational geometric mechanics.
+          Perhaps even more satisfying than Newton's laws of motion is what came after them. Hamilton's principle of stationary action (oddly, the heart of Lagrangian mechanics), Hamiltonian mechanics, and the symplectic and Poisson geometry that grew out of them gave physicists and mathematicians a deeper language for how the world moves. Veritasium has a <a href="https://youtu.be/Q10_srZ-pbs" target="_blank" rel="noopener">wonderful video</a> on it. It is one of the most beautiful chapters in humanity's effort to describe nature with mathematics, and I've set out to carry this understanding into computational models and let it guide their design from the ground up.
+        </p>
+        <p class="section-description">
+          One of the most striking moments in that chapter came in 1966, when Vladimir Arnold showed that an ideal incompressible fluid moves along a geodesic, the analogue of a straight line, on the infinite-dimensional group of volume-preserving maps. His insight opened the field of geometric hydrodynamics, and it is the starting point for much of my work. In Covector Fluids, CO-FLIP and Vakonomic Fluids, we let this geometry shape the discretization itself, so the simulated flow keeps its character even at coarse resolution.
+        </p>
+        <p class="section-description">
+          The same idea reaches well beyond fluids, because geometry is woven into almost every way we look at PDEs. It appears as mass conservation in optimal transport, as the inversion that lets the Kelvin transform bring elliptic and wave equations on infinite domains into bounded ones, as the exact boundary that Monte Carlo solvers never need to mesh, and as orthonormality kept by construction in a learned basis. In each case, the geometry tells us what a good numerical method must preserve, and following it leads to methods that capture the essential qualities of a problem even at low resolution.
         </p>
       </div>
       
@@ -136,7 +140,7 @@
             </div>
             
             <p class="publication-description">
-              We introduce a novel structure-preserving simulation of incompressible fluid flow by discretizing it as a Hamiltonian system on a space of matrices, based on Koopman operator theory. This "matrix-hydrodynamics" approach preserves the geometric structure of the underlying physics, including Casimir invariants and a discrete version of Kelvin's circulation theorem, allowing it to capture intricate vortical structures while remaining numerically stable even on coarse meshes.
+              We introduce a novel structure-preserving simulation of incompressible fluid flow by discretizing it as a Hamiltonian system on a space of matrices, based on Koopman operator theory. This places our method in the family of <a href="https://arxiv.org/abs/2508.07088" target="_blank" rel="noopener">matrix hydrodynamics</a> methods, and like them it preserves the geometric structure of the underlying physics, including Casimir invariants and a discrete version of Kelvin's circulation theorem. As a result, it captures intricate vortical structures while remaining numerically stable even on coarse meshes.
             </p>
             
             <div class="publication-links">
@@ -169,7 +173,7 @@
             </div>
             
             <div class="publication-venue">
-              <span class="venue venue--preprint">Preprint</span>
+              <span class="venue">NeurIPS 2026</span>
             </div>
             
             <p class="publication-description">
@@ -1137,7 +1141,7 @@
     }
     thesis_stop();
   </script>
-  <script src="./news.js"></script>
+  <script src="./news.js?v=20261128"></script>
   <!-- Footer -->
   <footer class="footer">
     <div class="container">

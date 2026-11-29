@@ -401,22 +401,6 @@ a:hover {
   box-shadow: var(--shadow-sm);
 }
 
-.job-market-note {
-  margin: 0 0 var(--spacing-md);
-  padding: var(--spacing-sm) var(--spacing-md);
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-  color: #854d0e;
-  background: #fef9c3;
-  border: 1px solid #fde68a;
-  border-radius: var(--border-radius-md);
-}
-
-.job-market-note strong {
-  font-weight: 700;
-  color: #713f12;
-}
-
 .news-sidebar-list {
   list-style: none;
   padding: 0;
@@ -609,6 +593,10 @@ a:hover {
   margin: 0 auto;
   line-height: 1.7;
   text-align: justify;
+}
+
+.section-description + .section-description {
+  margin-top: var(--spacing-md);
 }
 
 .publications-grid {
@@ -1075,6 +1063,76 @@ img[src*="ioaaleader.png"] {
    Responsive Design
    =============================== */
 
+/* Wide screens: photo floats right, bio wraps under it, news spans full width */
+@media (min-width: 769px) {
+  .hero-content {
+    display: block;
+  }
+
+  .hero-aside {
+    float: right;
+    position: static;
+    width: 230px;
+    margin: 0 0 var(--spacing-sm) var(--spacing-xl);
+    gap: var(--spacing-sm);
+  }
+
+  .social-links {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .social-link {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .bio p {
+    max-width: none;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .news-sidebar {
+    clear: both;
+    margin-top: var(--spacing-lg);
+  }
+
+  /* Two widths: 1000px for reading, 1200px for the news grid and cards */
+  .hero-section {
+    padding-bottom: var(--spacing-lg);
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+
+  .hero-main {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .bio p {
+    font-size: 1.0625rem;
+  }
+
+  .news-sidebar-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spacing-xl);
+  }
+
+  .section-description {
+    max-width: 1000px;
+    font-size: 1.1875rem;
+  }
+
+  .compact-table-wrap {
+    max-width: 1000px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 var(--spacing-md);
@@ -1270,6 +1328,37 @@ img[src*="ioaaleader.png"] {
   
   .publication-description {
     font-size: var(--font-size-sm);
+  }
+}
+
+/* Mobile: photo block now lives inside .profile-info; flatten so order stays photo, bio, news, contact */
+@media (max-width: 768px) {
+  .hero-content {
+    row-gap: 0;
+  }
+
+  .hero-main,
+  .profile-info {
+    display: contents;
+  }
+
+  .name,
+  .tagline,
+  .bio {
+    order: 2;
+    align-self: stretch;
+  }
+
+  .profile-image {
+    margin-bottom: calc(var(--spacing-xl) + var(--spacing-sm));
+  }
+
+  .bio {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .news-sidebar {
+    margin-bottom: var(--spacing-xl);
   }
 }
 

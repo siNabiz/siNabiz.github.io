@@ -27,11 +27,23 @@ const PAPERS = {
     name: 'Tangent Blow-Ups',
     url: 'https://diglib.eg.org/items/3695e41a-61b5-40f3-b35b-7ad8895b9deb',
   },
+  orthonormalbases: {
+    name: 'Learning Orthonormal Bases',
+    url: 'https://arxiv.org/abs/2605.19959',
+  },
+  vakonomic: {
+    name: 'Vakonomic Fluids',
+    url: 'https://arxiv.org/abs/2607.18312',
+  },
 };
 
-const SIDEBAR_TYPES = new Set(['milestone', 'award', 'publication', 'service', 'attendance', 'course']);
+const SIDEBAR_TYPES = new Set(['milestone', 'award', 'publication', 'service', 'attendance', 'course', 'invitation']);
 const TALK_TYPES = new Set(['talk', 'conference', 'course']);
-const SIDEBAR_VISIBLE = 5;
+const WIDE_QUERY = window.matchMedia('(min-width: 769px)');
+// 3x3 grid on wide screens, 6 items in the single-column phone layout
+function sidebarVisible() {
+  return WIDE_QUERY.matches ? 9 : 6;
+}
 
 const MONTHS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -93,6 +105,14 @@ function sidebarSentence(item) {
     return `Co-organizing the ${escapeHtml(item.detail || item.event)}.`;
   }
 
+  if (item.type === 'invitation') {
+    const name = item.links?.detail
+      ? `<a href="${item.links.detail}">${escapeHtml(item.event)}</a>`
+      : escapeHtml(item.event);
+    const loc = item.location ? ` in ${escapeHtml(item.location)}` : '';
+    return `Invited to the ${name}${loc}.`;
+  }
+
   if (item.type === 'attendance') {
     const verb = isUpcoming(item) ? 'Will attend' : 'Attended';
     const loc = item.location ? ` in ${escapeHtml(item.location)}` : '';
@@ -135,7 +155,7 @@ function renderSidebarItem(item) {
 
 function renderSidebar(items, expanded) {
   const sidebarItems = items.filter((item) => SIDEBAR_TYPES.has(item.type));
-  const visible = expanded ? sidebarItems : sidebarItems.slice(0, SIDEBAR_VISIBLE);
+  const visible = expanded ? sidebarItems : sidebarItems.slice(0, sidebarVisible());
   const list = document.getElementById('news-sidebar-list');
   const toggle = document.getElementById('news-sidebar-toggle');
 
@@ -150,7 +170,7 @@ function renderSidebar(items, expanded) {
   list.innerHTML = visible.map((item) => renderSidebarItem(item)).join('');
 
   if (toggle) {
-    if (sidebarItems.length > SIDEBAR_VISIBLE) {
+    if (sidebarItems.length > sidebarVisible()) {
       toggle.hidden = false;
       toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       toggle.textContent = expanded ? 'Show less' : 'Show more';
@@ -238,8 +258,8 @@ function renderAwardsTable(awards) {
 async function initNews() {
   try {
     const [newsRes, awardsRes] = await Promise.all([
-      fetch('./news.json'),
-      fetch('./awards.json'),
+      fetch('./news.json', { cache: 'no-store' }),
+      fetch('./awards.json', { cache: 'no-store' }),
     ]);
 
     if (!newsRes.ok) throw new Error('Failed to load news');
@@ -261,6 +281,11 @@ async function initNews() {
         renderSidebar(allNewsItems, !expanded);
       });
     }
+
+    WIDE_QUERY.addEventListener('change', () => {
+      const expanded = sidebarToggle && sidebarToggle.getAttribute('aria-expanded') === 'true';
+      renderSidebar(allNewsItems, expanded);
+    });
   } catch (err) {
     const list = document.getElementById('news-sidebar-list');
     if (list) {
